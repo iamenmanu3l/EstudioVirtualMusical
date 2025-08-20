@@ -1,0 +1,6 @@
+@EstudioVirtualMusica.API_HostAddress = http://localhost:5252
+
+GET {{EstudioVirtualMusica.API_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
