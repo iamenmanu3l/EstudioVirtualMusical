@@ -149,6 +149,7 @@ C:\Users\enman\EstudioVirtualMusica\EstudioVirtualMusica.API\obj\Debug\net9.0\Es
 C:\Users\enman\EstudioVirtualMusica\EstudioVirtualMusica.API\obj\Debug\net9.0\EstudioVirtualMusica.API.csproj.CoreCompileInputs.cache
 C:\Users\enman\EstudioVirtualMusica\EstudioVirtualMusica.API\obj\Debug\net9.0\EstudioVirtualMusica.API.MvcApplicationPartsAssemblyInfo.cs
 C:\Users\enman\EstudioVirtualMusica\EstudioVirtualMusica.API\obj\Debug\net9.0\EstudioVirtualMusica.API.MvcApplicationPartsAssemblyInfo.cache
+C:\Users\enman\EstudioVirtualMusica\EstudioVirtualMusica.API\obj\Debug\net9.0\EstudioVirtualMusica.API.sourcelink.json
 C:\Users\enman\EstudioVirtualMusica\EstudioVirtualMusica.API\obj\Debug\net9.0\rjimswa.dswa.cache.json
 C:\Users\enman\EstudioVirtualMusica\EstudioVirtualMusica.API\obj\Debug\net9.0\rjsmrazor.dswa.cache.json
 C:\Users\enman\EstudioVirtualMusica\EstudioVirtualMusica.API\obj\Debug\net9.0\rjsmcshtml.dswa.cache.json

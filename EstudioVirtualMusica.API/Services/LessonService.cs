@@ -15,7 +15,9 @@ namespace EstudioVirtualMusica.API.Services
 
         public async Task<List<Lesson>> GetAllLessonsAsync()
         {
-            return await _context.Lessons.OrderByDescending(l => l.CreatedAt).ToListAsync();
+            return await _context.Lessons
+                .OrderByDescending(l => l.CreatedAt)
+                .ToListAsync();
         }
 
         public async Task<Lesson> AddLessonAsync(Lesson lesson)

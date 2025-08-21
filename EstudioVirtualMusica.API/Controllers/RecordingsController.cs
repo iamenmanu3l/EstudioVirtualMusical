@@ -15,13 +15,12 @@ namespace EstudioVirtualMusica.API.Controllers
             _recordingService = recordingService;
         }
 
+        // POST: api/recordings
         [HttpPost]
         public async Task<IActionResult> AddRecording([FromForm] string fileName, [FromForm] IFormFile audioFile)
         {
             if (audioFile == null || audioFile.Length == 0)
-            {
                 return BadRequest("El archivo de audio es requerido.");
-            }
 
             using var memoryStream = new MemoryStream();
             await audioFile.CopyToAsync(memoryStream);
@@ -29,7 +28,6 @@ namespace EstudioVirtualMusica.API.Controllers
 
             var recording = await _recordingService.AddRecordingAsync(fileName, audioData);
 
-            // Retornamos un objeto con URL para reproducir desde frontend
             return Ok(new
             {
                 id = recording.Id,
@@ -38,29 +36,30 @@ namespace EstudioVirtualMusica.API.Controllers
             });
         }
 
+        // GET: api/recordings
         [HttpGet]
         public async Task<IActionResult> GetAllRecordings()
         {
             var recordings = await _recordingService.GetAllRecordingsAsync();
-
-            // Retornamos URLs para cada audio
+            // Mapear a JSON simple
             var result = recordings.Select(r => new
             {
                 id = r.Id,
                 name = r.FileName,
                 url = $"/api/recordings/{r.Id}/audio"
             });
-
             return Ok(result);
         }
 
+        // GET: api/recordings/{id}/audio
         [HttpGet("{id}/audio")]
-        public async Task<IActionResult> GetRecordingAudio(int id)
+        public async Task<IActionResult> GetAudioFile(int id)
         {
             var recording = await _recordingService.GetRecordingByIdAsync(id);
-            if (recording == null) return NotFound();
+            if (recording == null || recording.AudioData == null)
+                return NotFound();
 
-            return File(recording.AudioData, "audio/webm", recording.FileName + ".webm");
+            return File(recording.AudioData, "audio/webm", recording.FileName);
         }
     }
 }

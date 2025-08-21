@@ -32,19 +32,18 @@ export const Recorder = () => {
 
       const data: { id: number; fileName: string }[] = await response.json();
 
-      // Generar URL de audio para cada grabación
       const recordingsWithUrl: Recording[] = data.map(r => ({
         id: r.id.toString(),
         name: r.fileName,
-        url: `http://localhost:5252/api/recordings/${r.id}/audio`
+        url: `http://localhost:5252/api/recordings/${r.id}/audio`,
       }));
 
       setRecordings(recordingsWithUrl);
     } catch (error) {
       console.error("Error al cargar grabaciones:", error);
+      alert("No se pudieron cargar las grabaciones. Revisa la conexión con la API.");
     }
   };
-
 
   const startRecording = async () => {
     try {
@@ -67,6 +66,7 @@ export const Recorder = () => {
       setIsRecording(true);
     } catch (err) {
       console.error("Error al iniciar grabación:", err);
+      alert("No se pudo iniciar la grabación. Revisa los permisos de audio.");
     }
   };
 
@@ -83,24 +83,24 @@ export const Recorder = () => {
 
     try {
       const formData = new FormData();
-      formData.append("FileName", recordingName);
-      formData.append("AudioFile", audioBlob, `${recordingName}.webm`);
+      // Nombres de campos en minúscula para coincidir con backend
+      formData.append("fileName", recordingName);
+      formData.append("audioFile", audioBlob, `${recordingName}.webm`);
 
       const response = await fetch("http://localhost:5252/api/recordings", {
         method: "POST",
         body: formData,
       });
 
-      // Leer el cuerpo de la respuesta **una sola vez**
-      const text = await response.text();
-
       if (!response.ok) {
-        throw new Error(`Error del backend: ${text || response.statusText}`);
+        const text = await response.text();
+        throw new Error(text || response.statusText);
       }
 
-      // Intentar parsear JSON si hay contenido
-      const savedRecording: Recording = text ? JSON.parse(text) : { id: '', name: recordingName, url: '' };
-      setRecordings([...recordings, savedRecording]);
+      const savedRecording: Recording = await response.json();
+
+      // Refrescar la lista de grabaciones automáticamente
+      setRecordings(prev => [...prev, savedRecording]);
 
       setRecordingName("");
       setAudioURL(null);

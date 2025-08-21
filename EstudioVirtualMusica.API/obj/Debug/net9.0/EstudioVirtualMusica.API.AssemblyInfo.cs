@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("EstudioVirtualMusica.API")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+79b112f82bda7a90620f930f8043b6955d66b0f7")]
 [assembly: System.Reflection.AssemblyProductAttribute("EstudioVirtualMusica.API")]
 [assembly: System.Reflection.AssemblyTitleAttribute("EstudioVirtualMusica.API")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

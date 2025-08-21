@@ -27,12 +27,12 @@ import { Lessons } from "./components/lessons/Lessons";
 import { Metronomo } from "./components/metronomo/Metronomo";
 import { Piano } from "./components/piano/Piano";
 import { Recorder } from "./components/grabador/Recorder";
+import { EstadoApi } from "./components/estadoapi/estadoapi";
 
 export default function App() {
   return (
     <Router>
       <div className="flex h-screen bg-gray-50">
-        {/* Sidebar Desktop */}
         <aside className="hidden md:flex w-64 bg-white shadow-lg flex-col p-4">
           <h1 className="text-2xl font-bold mb-6">🎵 Estudio Virtual</h1>
           <nav className="flex flex-col space-y-2">
@@ -41,11 +41,9 @@ export default function App() {
             <LinkItem to="/lessons" icon={<BookOpen size={18} />} label="Lessons" />
             <LinkItem to="/metronomo" icon={<Clock size={18} />} label="Metrónomo" />
             <LinkItem to="/piano" icon={<PianoIcon size={18} />} label="Piano" />
-            <LinkItem to="/health" icon={<Activity size={18} />} label="Estado API" />
+            <LinkItem to="/estadoapi" icon={<Activity size={18} />} label="Estado API" />
           </nav>
         </aside>
-
-        {/* Sidebar Mobile (Sheet) */}
         <div className="md:hidden p-2">
           <Sheet>
             <SheetTrigger asChild>
@@ -64,13 +62,12 @@ export default function App() {
                 <LinkItem to="/lessons" icon={<BookOpen size={18} />} label="Lessons" />
                 <LinkItem to="/metronomo" icon={<Clock size={18} />} label="Metrónomo" />
                 <LinkItem to="/piano" icon={<PianoIcon size={18} />} label="Piano" />
-                <LinkItem to="/health" icon={<Activity size={18} />} label="Estado API" />
+                <LinkItem to="/estadoapi" icon={<Activity size={18} />} label="Estado API" />
               </nav>
             </SheetContent>
           </Sheet>
         </div>
 
-        {/* Main Content */}
         <main className="flex-1 p-6 overflow-y-auto">
           <Routes>
             <Route
@@ -128,6 +125,7 @@ export default function App() {
             <Route path="/metronomo" element={<Metronomo />} />
             <Route path="/piano" element={<Piano />} />
             <Route path="/recorder" element={<Recorder />} />
+            <Route path="/estadoapi" element={<EstadoApi/>} />
           </Routes>
         </main>
       </div>

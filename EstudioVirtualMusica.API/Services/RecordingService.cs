@@ -13,6 +13,7 @@ namespace EstudioVirtualMusica.API.Services
             _context = context;
         }
 
+        // Sobrecarga: crea un Recording a partir de fileName y byte[] audioData
         public async Task<Recording> AddRecordingAsync(string fileName, byte[] audioData)
         {
             var recording = new Recording
@@ -24,20 +25,26 @@ namespace EstudioVirtualMusica.API.Services
 
             _context.Recordings.Add(recording);
             await _context.SaveChangesAsync();
-
             return recording;
         }
 
-        public async Task<List<Recording>> GetAllRecordingsAsync()
+        // Sobrecarga: crea un Recording a partir de un objeto Recording
+        public async Task<Recording> AddRecordingAsync(Recording recording)
         {
-            return await _context.Recordings
-                .OrderByDescending(r => r.CreatedAt)
-                .ToListAsync();
+            recording.CreatedAt = DateTime.UtcNow;
+            _context.Recordings.Add(recording);
+            await _context.SaveChangesAsync();
+            return recording;
         }
 
         public async Task<Recording?> GetRecordingByIdAsync(int id)
         {
             return await _context.Recordings.FirstOrDefaultAsync(r => r.Id == id);
+        }
+
+        public async Task<List<Recording>> GetAllRecordingsAsync()
+        {
+            return await _context.Recordings.OrderByDescending(r => r.CreatedAt).ToListAsync();
         }
     }
 }
